@@ -20,9 +20,11 @@ body {
     border: 2px solid #fff;
     border-radius: 50%;
     position: fixed;
+    top: 0; /* Tambahkan ini */
+    left: 0; /* Tambahkan ini */
     pointer-events: none;
     z-index: 999;
-    transition: transform 0.1s ease;
+    /* Hapus transition CSS agar tidak bentrok dengan GSAP */
 }
 
 .gallery {
@@ -117,9 +119,10 @@ body {
     transform: translateY(50px);
 }
 
+/* Tambahkan ini agar teks benar-benar tersembunyi sebelum reveal */
 .reveal-text {
-    overflow: hidden;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); /* Untuk efek potong teks */
+    display: block;
+    transform: translateY(100px); 
 }
 
 .horizontal-gallery {
