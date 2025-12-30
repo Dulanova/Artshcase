@@ -7,39 +7,71 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
     <div class="cursor"></div>
-    <section class="gallery">
-        <h1 class="title">Digital Renaissance</h1>
-        <div class="art-container">
-            <div class="art-card" data-speed="2">
+
+    <main class="scroll-wrapper">
+        <header class="header">
+            <h1 class="reveal-text">The Art Gallery</h1>
+            <p class="reveal-text">Scroll horizontal untuk menjelajah</p>
+        </header>
+
+        <section class="horizontal-gallery">
+            <div class="art-card2" data-speed="2">
                 <div class="image-wrapper">
                     <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800" alt="Art 1">
                 </div>
-                <div class="art-info">
-                    <span>01</span>
-                    <h3>Vibrant Soul</h3>
-                </div>
+                <div class="art-info"><h3>Vibrant Soul</h3></div>
             </div>
-            <div class="art-card" data-speed="-3">
+            <div class="art-card2" data-speed="-2">
                 <div class="image-wrapper">
                     <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800" alt="Art 2">
                 </div>
-                <div class="art-info">
-                    <span>02</span>
-                    <h3>Abstract Flow</h3>
-                </div>
+                <div class="art-info"><h3>Abstract Flow</h3></div>
             </div>
-            <div class="art-card" data-speed="4">
+            <div class="art-card2" data-speed="3">
                 <div class="image-wrapper">
                     <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=800" alt="Art 3">
                 </div>
-                <div class="art-info">
-                    <span>03</span>
-                    <h3>Geometric Dream</h3>
+                <div class="art-info"><h3>Geometric Dream</h3></div>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <h1 class="title">Digital Renaissance</h1>
+            <div class="art-container">
+                <div class="art-card" data-speed="2">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800" alt="Art 1">
+                    </div>
+                    <div class="art-info">
+                        <span>01</span>
+                        <h3>Vibrant Soul</h3>
+                    </div>
+                </div>
+                <div class="art-card" data-speed="-3">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800" alt="Art 2">
+                    </div>
+                    <div class="art-info">
+                        <span>02</span>
+                        <h3>Abstract Flow</h3>
+                    </div>
+                </div>
+                <div class="art-card" data-speed="4">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=800" alt="Art 3">
+                    </div>
+                    <div class="art-info">
+                        <span>03</span>
+                        <h3>Geometric Dream</h3>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>

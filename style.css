@@ -6,9 +6,10 @@
 }
 
 body {
-    background: #0a0a0a;
+    background: #050505;
     color: #fff;
     font-family: 'Inter', sans-serif;
+    overflow: hidden; /* Mencegah scroll vertikal default */
     overflow-x: hidden;
 }
 
@@ -31,6 +32,11 @@ body {
     align-items: center;
     justify-content: center;
     padding: 50px 0;
+}
+
+.header {
+    min-width: 40vw;
+    margin-right: 5vw;
 }
 
 .title {
@@ -87,4 +93,36 @@ body {
 .art-info span {
     font-size: 0.8rem;
     color: #666;
+}
+
+.scroll-wrapper {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    height: 100vh;
+    padding: 0 10vw;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Sembunyikan scrollbar Firefox */
+}
+
+.scroll-wrapper::-webkit-scrollbar {
+    display: none; /* Sembunyikan scrollbar Chrome/Safari */
+}
+
+.art-card2 {
+    min-width: 350px;
+    height: 500px;
+    opacity: 0; /* Mulai dari transparan untuk efek reveal */
+    transform: translateY(50px);
+}
+
+.reveal-text {
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); /* Untuk efek potong teks */
+}
+
+.horizontal-gallery {
+    display: flex;
+    gap: 100px;
 }

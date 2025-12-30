@@ -3,19 +3,11 @@ const cards = document.querySelectorAll('.art-card');
 
 // Update posisi kursor kustom
 document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-    
-    // Efek Parallax Galeri
-    const xAxis = (window.innerWidth / 2 - e.clientX) / 25;
-    const yAxis = (window.innerHeight / 2 - e.clientY) / 25;
-
-    cards.forEach(card => {
-        const speed = card.getAttribute('data-speed');
-        const x = (window.innerWidth - e.pageX * speed) / 100;
-        const y = (window.innerHeight - e.pageY * speed) / 100;
-
-        card.style.transform = `translateX(${x}px) translateY(${y}px)`;
+    gsap.to(cursor, {
+        x: e.clientX,
+        y: e.clientY,
+        duration: 0.5,
+        ease: "power2.out"
     });
 });
 
@@ -29,4 +21,30 @@ cards.forEach(card => {
         cursor.style.transform = 'scale(1)';
         cursor.style.background = 'transparent';
     });
+});
+
+// 1. Animasi Reveal saat Load
+window.addEventListener('load', () => {
+    const tl = gsap.timeline();
+
+    tl.to(".reveal-text", {
+        y: 0,
+        duration: 1.5,
+        stagger: 0.3,
+        ease: "power4.out"
+    })
+    .to(".art-card", {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        stagger: 0.2,
+        ease: "expo.out"
+    }, "-=1"); // Mulai sedikit lebih awal sebelum teks selesai
+});
+
+// 2. Kontrol Scroll Mouse Wheel (Ubah Vertikal ke Horizontal)
+const scrollContainer = document.querySelector('.scroll-wrapper');
+scrollContainer.addEventListener("wheel", (evt) => {
+    evt.preventDefault();
+    scrollContainer.scrollLeft += evt.deltaY;
 });
